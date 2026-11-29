@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KULLEN Gizli Bölmeli Komodin – Okul Projesi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Okul projesi: IKEA ürün sayfası tarzında kurgusal tasarım */
+:root{
+  color-scheme:light;
+  --blue:#0058A3; --blue-dark:#004F93; --yellow:#FFDB00;
+  --fg:#111111; --muted:#484848; --line:#DFDFDF; --soft:#F5F5F5; --bg:#FFFFFF; --green:#0A8A00;
+  --font:"Noto Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.55}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Proje bandı */
+.project-bar{background:var(--yellow);color:#111;font-size:13px;font-weight:700;text-align:center}
+.project-bar button{color:#111!important}
+.project-bar .wrap{padding-block:8px}
+.project-bar button{background:none;border:0;color:#fff;text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0;margin-left:6px}
+
+/* Üst menü */
+.header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.header .wrap{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo{flex:none;display:block;text-decoration:none}
+.search{flex:1;display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:999px;padding:0 18px;height:48px;max-width:720px}
+.search input{flex:1;border:0;background:none;font:inherit;font-size:14px;outline:none;min-width:0}
+.icons{display:flex;gap:6px;margin-left:auto}
+.icons button{width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.icons button:hover{background:var(--soft)}
+.menu{display:flex;gap:28px;font-weight:700;font-size:14px;padding-block:4px 14px;overflow-x:auto;white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{text-decoration:underline}
+
+.crumbs{font-size:12px;color:var(--muted);padding-block:20px;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{text-decoration:underline}
+
+/* Ürün alanı */
+.pip{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:56px;padding-bottom:56px}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--soft);aspect-ratio:3/4;max-width:100%;border:0;padding:0;cursor:zoom-in;overflow:hidden;position:relative}
+.tile img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s}
+.tile:hover img{transform:scale(1.03)}
+.tile .play{position:absolute;inset:0;display:grid;place-items:center}
+.tile .play span{width:64px;height:64px;border-radius:50%;background:rgba(17,17,17,.75);display:grid;place-items:center}
+.tile .tag{position:absolute;top:12px;left:12px;background:#fff;font-size:12px;font-weight:700;padding:4px 10px}
+.more{grid-column:1/-1;justify-self:center;margin-top:12px;background:#fff;border:1px solid var(--fg);border-radius:999px;font-weight:700;padding:12px 28px;cursor:pointer}
+
+.info{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:22px}
+.new{display:inline-block;color:#CC0008;font-weight:700;font-size:13px}
+.name{font-size:24px;font-weight:800;margin:0;letter-spacing:.01em}
+.sub{color:var(--muted);font-size:16px;margin:2px 0 0}
+.price{display:flex;align-items:flex-start;font-weight:800;line-height:1;margin-top:10px}
+.price .cur{font-size:16px;margin-top:4px;margin-right:2px}
+.price .int{font-size:40px;letter-spacing:-.02em}
+.price .dec{font-size:16px;margin-top:4px}
+.rating{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.desc{font-size:14px;color:var(--fg);margin:0}
+.dims{font-size:13px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+.opt{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.opt small{display:block;color:var(--muted);font-size:12px}
+.opt strong{font-size:14px}
+.swatches{display:flex;gap:10px;margin-top:10px}
+.sw{width:56px;height:56px;border-radius:4px;border:2px solid transparent;padding:2px;background:#fff;cursor:pointer}
+.sw img{width:100%;height:100%;object-fit:cover;border-radius:2px;background:var(--soft)}
+.sw[aria-pressed="true"]{border-color:var(--fg)}
+
+.buy-row{display:flex;gap:10px;align-items:center}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:56px}
+.qty button{width:44px;height:100%;border:0;background:none;font-size:18px;cursor:pointer}
+.qty output{min-width:24px;text-align:center;font-weight:700}
+.cart{flex:1;height:56px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.cart:hover{background:var(--blue-dark)}
+.fav{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.notice-msg{font-size:13px;color:var(--green);min-height:1.2em;margin-top:-10px}
+
+.avail{display:flex;flex-direction:column;gap:12px}
+.avail div{display:flex;gap:12px;align-items:flex-start;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none;margin-top:5px}
+.avail b{display:block;font-size:14px}
+
+/* Detay akordeonları */
+.details{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";font-size:24px;font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+details .body{padding-bottom:24px;font-size:14px;color:var(--fg)}
+details .body p + p{margin-top:12px}
+details ul{margin:0;padding-left:18px}
+.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{font-weight:700;width:40%}
+
+/* Nasıl çalışır */
+.section{padding-block:56px;border-top:1px solid var(--line)}
+.section h2{font-size:24px;font-weight:800;margin:0 0 8px}
+.section .lead{color:var(--muted);margin:0 0 28px;max-width:640px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step figure{margin:0 0 14px;background:var(--soft);aspect-ratio:4/5;max-width:100%;overflow:hidden}
+.step figure img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.step b{display:block;font-size:16px;margin-bottom:4px}
+.step p{margin:0;color:var(--muted)}
+
+.video-row{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px;align-items:center}
+.video-row video{width:100%;display:block;background:#000}
+.video-row ul{padding-left:18px;margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+
+/* Diğer reklamlar */
+.ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ad-slot b{display:block;font-size:16px;margin-top:12px}
+.ad-slot p{margin:2px 0 0;color:var(--muted)}
+.ad-media{aspect-ratio:9/16;max-height:420px;width:100%;background:var(--soft);border:1px dashed #C8C8C8;display:grid;place-items:center}
+.ad-slot video{width:100%;display:block;background:#000}
+@media (max-width:640px){.ads{grid-template-columns:minmax(0,1fr)}}
+
+/* Sekmeler */
+.menu a{padding-bottom:6px;border-bottom:3px solid transparent}
+.menu a[aria-current="page"]{border-bottom-color:var(--blue);color:var(--blue)}
+.menu a:hover{text-decoration:none;color:var(--blue)}
+.page-head{padding-bottom:28px;max-width:720px}
+.page-head h1{font-size:32px;font-weight:800;margin:0 0 8px}
+.page-head p{margin:0;color:var(--muted);font-size:15px}
+.ad-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ad-links a{display:flex;flex-direction:column;gap:4px;padding:24px;background:var(--soft);text-decoration:none;border-bottom:4px solid var(--blue)}
+.ad-links a:hover{background:#EDEDED}
+.ad-links b{font-size:18px}
+.ad-links span{color:var(--muted)}
+
+/* Afişler */
+.posters{columns:3 280px;column-gap:16px;padding-bottom:56px}
+.poster{break-inside:avoid;margin:0 0 16px;display:block;width:100%;border:0;padding:0;background:#fff;cursor:zoom-in;text-align:left}
+.poster img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.poster span{display:block;padding:10px 2px 4px;font-weight:700;font-size:14px}
+.poster:hover img{box-shadow:0 6px 24px rgba(0,0,0,.12)}
+
+/* Videolar */
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:56px}
+.vcard{margin:0}
+.vcard video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.vcard figcaption{padding:12px 2px;display:flex;flex-direction:column}
+.vcard b{font-size:16px}
+.vcard span{color:var(--muted);font-size:13px}
+
+/* Radyo */
+.radios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:56px;max-width:900px}
+.rcard{background:var(--fg);color:#fff;display:flex;flex-direction:column}
+.rhead{padding:20px 22px;display:flex;flex-direction:column;gap:2px}
+.rhead b{font-size:22px}
+.rhead span{color:#BDBDBD;font-size:13px}
+.rhead .onair{align-self:flex-start;background:var(--yellow);color:#111;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;margin-bottom:8px}
+.rcard video{display:block;width:100%;aspect-ratio:4/3;background:#000;object-fit:contain}
+@media (max-width:760px){.videos,.radios,.ad-links{grid-template-columns:minmax(0,1fr)}}
+
+/* Yan banner reklamlar */
+.ad-layout{max-width:1920px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:14px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ad-layout > main.wrap{max-width:none;margin:0;padding-left:0;padding-right:0;min-width:0}
+.side-ad{position:sticky;top:132px;align-self:start;margin-top:20px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.ad-tag{position:absolute;top:8px;left:8px;z-index:1;background:rgba(17,17,17,.75);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px}
+.side-ad img{display:block;width:100%;height:auto}
+/* Uzun dikey (gökdelen) banner: ekrana sığmazsa tamamı görünecek şekilde küçülür */
+.side-ad{overflow:hidden;align-items:center;background:#6E6E6E}
+.side-ad .side-main{width:auto;max-width:100%;height:auto;max-height:calc(100vh - 160px)}
+.side-ad{transition:box-shadow .2s, transform .2s}
+.side-ad:hover{box-shadow:0 8px 28px rgba(0,0,0,.18);transform:translateY(-2px)}
+/* Dar ekranlarda banner'lar sayfanın altına iki sütun olarak iner */
+@media (max-width:1280px){
+  .ad-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:0}
+  .ad-layout > main{grid-column:1/-1;grid-row:1}
+  .side-ad{position:relative;top:auto;grid-row:2;margin:0 0 40px;max-height:none;flex-direction:row;justify-content:center;background:var(--soft)}
+  .side-ad .side-main{width:auto;max-width:100%;height:auto;max-height:520px}
+}
+@media (max-width:640px){
+  .ad-layout{grid-template-columns:minmax(0,1fr)}
+  .side-ad{grid-row:auto;margin-bottom:16px}
+}
+
+/* İkon rozetleri */
+.icons button{position:relative}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.badge.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* Arama önerileri */
+.search-wrap{flex:1;max-width:720px;position:relative}
+.search-wrap .search{max-width:none}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:8px;z-index:30}
+.suggest a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none}
+.suggest a:hover,.suggest a.on{background:var(--soft)}
+.suggest img{width:40px;height:40px;object-fit:cover;background:var(--soft);border-radius:4px}
+.suggest small{display:block;color:var(--muted);font-size:12px}
+.suggest .empty{padding:10px 12px;color:var(--muted)}
+
+/* Öne çıkan özellikler */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.feats div{display:flex;flex-direction:column;gap:8px;background:var(--soft);padding:14px 12px;font-weight:700;font-size:13px;line-height:1.3}
+.feats small{font-weight:400;color:var(--muted);font-size:12px}
+
+/* Renk kartları */
+.variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.variant{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;color:inherit}
+.vimg{display:block;background:var(--soft);aspect-ratio:1/1;overflow:hidden;margin-bottom:10px}
+.vimg img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s}
+.variant:hover .vimg img{transform:scale(1.05)}
+.variant b{font-size:15px;font-weight:800}
+.variant small{color:var(--muted);font-size:13px}
+.variant strong{font-size:20px;font-weight:800;margin-top:4px}
+
+/* Sabit satın alma çubuğu */
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .25s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sticky-buy.show{transform:none}
+.sticky-buy .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+.sticky-buy img{width:48px;height:48px;object-fit:cover;background:var(--soft)}
+.sb-text{display:flex;flex-direction:column;line-height:1.3;flex:1;min-width:0}
+.sb-text b{font-weight:800}
+.sb-text span{color:var(--muted);font-size:13px}
+.sb-price{font-size:20px;font-weight:800}
+.sticky-buy .cart{flex:none;height:46px;padding:0 28px}
+
+/* Sepet paneli */
+.drawer-bg{position:fixed;inset:0;z-index:60;background:rgba(17,17,17,.45)}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.drawer.open{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dr-head b{font-size:20px;font-weight:800}
+.dr-head button{width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:16px}
+.dr-added{margin:16px 24px 0;padding:10px 14px;background:#E6F4E4;color:var(--green);font-weight:700;font-size:13px}
+.dr-items{flex:1;overflow:auto;padding:8px 24px}
+.dr-item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.dr-item img{width:72px;height:72px;object-fit:cover;background:var(--soft)}
+.dr-item b{display:block;font-weight:800}
+.dr-item small{display:block;color:var(--muted)}
+.dr-item .rm{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0;margin-top:6px;font-size:12px}
+.dr-item strong{font-weight:800;white-space:nowrap}
+.dr-empty{padding:40px 0;text-align:center;color:var(--muted)}
+.dr-foot{padding:20px 24px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.dr-total{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+.dr-total strong{font-size:24px;font-weight:800}
+.dr-foot .cart{flex:none;width:100%}
+.dr-note{margin:0;font-size:12px;color:var(--muted)}
+.dr-note.warn{color:#111;background:var(--yellow);padding:10px 12px;font-weight:700}
+
+/* Geçiş animasyonları */
+@media (prefers-reduced-motion:no-preference){
+  .view:not([hidden]){animation:fadeUp .35s ease}
+  .modal-bg:not([hidden]) .modal{animation:fadeUp .4s ease}
+  @keyframes fadeUp{from{opacity:.6;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.drawer,.sticky-buy{transition:none}}
+@media (max-width:640px){
+  .feats,.variants{grid-template-columns:minmax(0,1fr)}
+  .variant{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px}
+  .vimg{grid-row:span 4;margin:0}
+  .sb-price{display:none}
+  .sticky-buy .cart{padding:0 18px}
+}
+
+/* Footer */
+footer{background:var(--soft);padding-block:48px 32px;margin-top:24px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+footer h4{margin:0 0 12px;font-size:14px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--muted)}
+.school{margin-top:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.school img{height:72px;width:auto;background:#fff;padding:8px 14px;border-radius:6px}
+.school span{color:var(--muted);font-size:13px}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.legal strong{color:var(--fg)}
+
+/* Açılış pop-up'ı */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(17,17,17,.85);display:grid;place-items:center;padding:16px}
+.modal{background:#fff;max-width:520px;width:100%;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-top{background:var(--blue);padding:20px 28px;display:flex;align-items:center;gap:14px;color:#fff}
+.modal-top b{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.modal-body{padding:28px}
+.modal h2{margin:0 0 14px;font-size:22px;font-weight:800}
+.modal p{margin:0 0 12px;font-size:15px;line-height:1.6}
+.modal .warn{background:var(--yellow);color:#111;border-left:6px solid #111;padding:14px 16px;font-weight:800;font-size:15px}
+.modal-body > p:not(.warn){color:#111;font-weight:500}
+.modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.btn-primary{height:52px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-secondary{height:52px;border:1.5px solid var(--fg);border-radius:999px;background:#fff;color:var(--fg);font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-secondary:hover{background:var(--soft)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:90;background:#fff;display:grid;place-items:center;padding:56px 16px 16px}
+.lightbox img{max-height:85vh;max-width:min(900px,100%);object-fit:contain}
+.lightbox .close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:18px;cursor:pointer}
+.lightbox .arrow{position:absolute;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:22px}
+.lightbox .l{left:16px}.lightbox .r{right:16px}
+
+@media (max-width:1000px){
+  .pip{grid-template-columns:minmax(0,1fr);gap:32px}
+  .info{position:static}
+  .video-row{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .icons button:not(.cart-ic){display:none}
+  .search{height:42px}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .media{gap:4px}
+}
+@media (prefers-reduced-motion:reduce){.tile img{transition:none}.tile:hover img{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- AÇILIŞ POP-UP'I -->
+<div class="modal-bg" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="modal">
+    <div class="modal-top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <b>Bilgilendirme</b>
+    </div>
+    <div class="modal-body">
+      <h2 id="intro-title">Bu bir okul projesidir</h2>
+      <p>Bu bir okul ödevi/projesidir. Reklamda gördüğünüz şeyler tamamen kurgudur. Videoda yer alan oyuncular, KVKK kapsamında videolarının paylaşılmasına izin vermiştir.</p>
+      <p class="warn">Bu bir ürün tavsiyesidir. IKEA'da böyle bir ürün satılmamaktadır.</p>
+      <div class="modal-actions">
+        <button class="btn-primary" type="button" id="enter">Anladım, ürün sayfasına geç</button>
+        <a class="btn-secondary" href="https://www.ikea.com/tr/tr/" target="_blank" rel="noopener">
+          Gerçek IKEA sitesini aç
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="project-bar"><div class="wrap">Okul projesi · Kurgusal ürün sayfasıdır, IKEA'da satılmamaktadır.<button type="button" id="reopen">Bilgilendirmeyi göster</button></div></div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Ana sayfa">
+      <!-- Orijinal logo: img klasörüne "ikea-logo.png" adıyla koy, otomatik görünür -->
+      <img src="img/ikea-logo.png" alt="IKEA" style="height:36px;width:auto;display:block" onerror="this.hidden=true;this.nextElementSibling.removeAttribute('hidden')">
+      <svg width="90" height="36" viewBox="0 0 90 36" aria-hidden="true" hidden>
+        <rect width="90" height="36" fill="#0058A3"/>
+        <ellipse cx="45" cy="18" rx="41" ry="14" fill="#FFDB00"/>
+        <text x="45" y="25.5" text-anchor="middle" font-family="Noto Sans, Arial, sans-serif" font-weight="800" font-size="21" fill="#0058A3" letter-spacing="1">IKEA</text>
+      </svg>
+    </a>
+    <div class="search-wrap">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#111" stroke-width="2"/><path d="M20 20l-4-4" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Ne arıyorsunuz?" aria-label="Ara" autocomplete="off">
+      </label>
+      <div class="suggest" id="suggest" hidden></div>
+    </div>
+    <div class="icons">
+      <button type="button" aria-label="Hesabım"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#111" stroke-width="1.8"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6" stroke="#111" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <button type="button" id="fav-ic" aria-label="Favoriler"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="badge" id="fav-badge" hidden>1</span></button>
+      <button type="button" class="cart-ic" id="cart-ic" aria-label="Sepet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1.5 11h-11L5 8z" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#111" stroke-width="1.8"/></svg><span class="badge" id="cart-badge" hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="wrap menu" aria-label="Kategoriler">
+    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş Reklamlarımız</a><a href="#videolar" data-tab="videolar">Video Reklamlarımız</a><a href="#radyo" data-tab="radyo">Radyo Reklamlarımız</a>
+  </nav>
+</header>
+
+<div class="ad-layout">
+<a class="side-ad side-left" href="#urun" data-banner-go aria-label="Reklam: KULLEN Komodin">
+  <span class="ad-tag">Reklam</span>
+  <img class="side-main" src="afis/banner-kullen.jpg" alt="KULLEN Komodin banner reklamı: Yatağınızın En Yakın Düzeni, 4.999 TL">
+</a>
+<main id="top" class="wrap">
+ <div class="view" data-view="urun">
+  <div class="crumbs"><a href="#top">Ürünler</a>›<a href="#top">Yatak odası mobilyaları</a>›<a href="#top">Komodinler</a>›<span>KULLEN Gizli Bölmeli Komodin</span></div>
+
+  <section class="pip">
+    <div class="media" id="media"></div>
+
+    <aside class="info">
+      <div>
+        <span class="new">Yeni</span>
+        <h1 class="name">KULLEN</h1>
+        <p class="sub">Gizli bölmeli komodin, kartlı kilitli, 2 çekmeceli, <span id="color-sub">meşe görünümlü</span></p>
+        <div class="price" aria-label="Fiyat 4.999 TL"><span class="cur">₺</span><span class="int">4.999</span><span class="dec">,00</span></div>
+      </div>
+      <div class="rating">
+        <svg width="90" height="16" viewBox="0 0 90 16" aria-hidden="true"><g fill="#111"><path id="s" d="M8 1l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L8 11.9 3.6 14.4l1.1-4.9L.9 6.1l5-.5z"/><use href="#s" x="18"/><use href="#s" x="36"/><use href="#s" x="54"/></g><path d="M80 1l2.1 4.6 5 .5-3.8 3.4 1.1 4.9L80 11.9l-4.4 2.5 1.1-4.9-3.8-3.4 5-.5z" fill="none" stroke="#111"/></svg>
+        <span>Kurgusal ürün · değerlendirme yok</span>
+      </div>
+      <p class="desc">Dışarıdan sade bir komodin. Kartı üst tablaya dokundurduğunuzda kapak açılır ve altındaki gizli bölme ortaya çıkar. Değerli eşyalarınız gözden uzak, yatağınızın hemen yanında durur.</p>
+      <div class="feats">
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5" width="15" height="11" rx="2" stroke="#111" stroke-width="1.6"/><path d="M5.5 12.5h4" stroke="#111" stroke-width="1.6" stroke-linecap="round"/><rect x="15" y="13" width="7" height="6" rx="1.2" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M16.5 13v-1.5a2 2 0 014 0V13" stroke="#111" stroke-width="1.6"/></svg><span>Güvenli bölme<br><small>Elektronik kilitli</small></span></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="7" rx="1" stroke="#111" stroke-width="1.6"/><rect x="4" y="12.5" width="16" height="7" rx="1" stroke="#111" stroke-width="1.6"/><path d="M10 7h4M10 16h4" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg><span>Fonksiyonel depolama<br><small>2 geniş çekmece</small></span></div>
+        <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11" r="1.8" stroke="#111" stroke-width="1.6"/></svg><span>Yatak yanına uygun<br><small>Kompakt tasarım</small></span></div>
+      </div>
+      <hr>
+
+      <div>
+        <div class="opt"><div><small>Renk seçin</small><strong id="color-name">Meşe görünümlü</strong></div></div>
+        <div class="swatches">
+          <button class="sw" type="button" data-color="mese" aria-pressed="true" aria-label="Meşe görünümlü"><img src="img/1.jpg" alt=""></button>
+          <button class="sw" type="button" data-color="gri" aria-pressed="false" aria-label="Gri"><img src="img/2.jpg" alt=""></button>
+          <button class="sw" type="button" data-color="siyah" aria-pressed="false" aria-label="Siyah"><img src="img/7.jpg" alt=""></button>
+        </div>
+      </div>
+
+      <div class="buy-row">
+        <div class="qty"><button type="button" id="minus" aria-label="Azalt">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Arttır">+</button></div>
+        <button class="cart" type="button" id="cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.5 11h-11L5 8z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 016 0v2" stroke="#fff" stroke-width="1.8"/></svg>
+          Sepete ekle
+        </button>
+        <button class="fav" type="button" id="fav" aria-label="Favorilere ekle" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path id="heart" d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="notice-msg" id="msg" aria-live="polite"></div>
+
+      <div class="avail">
+        <div><span class="dot"></span><div><b>Teslimat</b>Kurgusal ürün, satışta değildir</div></div>
+        <div><span class="dot"></span><div><b>Mağazada</b>Okul projesi kapsamında tasarlanmıştır</div></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="details">
+    <details open>
+      <summary>Ürün detayları</summary>
+      <div class="body">
+        <p>KULLEN Gizli Bölmeli Komodin, gündelik kullanım ile güvenli saklamayı tek mobilyada birleştirir. Üst tablanın altında, iç yüzüne kartlı kilit yerleştirilmiş gizli bir bölme bulunur. Kapak kapalıyken kilidin dışarıdan hiçbir izi görünmez.</p>
+        <p>Altındaki iki geniş çekmece kitap, şarj kablosu ve gece eşyaları için klasik komodin işlevini görür.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Teknik özellikler</summary>
+      <div class="body">
+        <table class="spec">
+          <tr><th>Kilit tipi</th><td>Kartlı elektronik kilit</td></tr>
+          <tr><th>Güç kaynağı</th><td>Pil (kilit ünitesinin içinde)</td></tr>
+          <tr><th>Gizli bölme</th><td>Üst kapağın altında, menteşeli kapak</td></tr>
+          <tr><th>Çekmece</th><td>2 adet</td></tr>
+          <tr><th>Menteşe</th><td>Metal</td></tr>
+          <tr><th>Renkler</th><td>Meşe görünümlü, gri, siyah</td></tr>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Neler saklanabilir?</summary>
+      <div class="body">
+        <ul><li>Takı, saat ve değerli küçük eşyalar</li><li>Pasaport, tapu gibi önemli evraklar</li><li>Nakit ve yedek anahtarlar</li><li>Çocuklardan uzak tutulması gereken eşyalar</li></ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="section">
+    <h2>Nasıl çalışır?</h2>
+    <p class="lead">Anahtar yok, şifre yok. Kilit kapağın iç yüzünde durur, kapak kapalıyken komodin sıradan görünür.</p>
+    <div class="steps">
+      <div class="step"><figure><img src="img/3.jpg" alt="Kart üst tablaya dokunduruluyor" loading="lazy"></figure><b>1. Kartı dokundurun</b><p>Kartı üst tablanın kilit tarafına yaklaştırın.</p></div>
+      <div class="step"><figure><img src="img/4.jpg" alt="Kapak açık, iç yüzde kartlı kilit" loading="lazy"></figure><b>2. Kapak açılır</b><p>Kilit açılır, kapak metal menteşeleri üzerinde kalkar.</p></div>
+      <div class="step"><figure><img src="img/7.jpg" alt="Kapağı kapalı komodin" loading="lazy"></figure><b>3. Kapatın, kilitlensin</b><p>Kapağı kapattığınızda gizli bölme yeniden görünmez olur.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="video-row">
+      <video src="video.mp4" controls playsinline preload="metadata" poster="img/6.jpg"></video>
+      <div>
+        <h2>Reklam videosu</h2>
+        <p class="lead" style="margin:0">Okul projesi kapsamında çekilen kurgusal reklam. Oyuncular, KVKK kapsamında videonun paylaşılmasına izin vermiştir.</p>
+        <ul><li>Kartın dokunması ve kilidin açılması</li><li>Gizli bölmenin içi</li><li>Komodinin günlük kullanımı</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>KULLEN'in tüm renkleri</h2>
+    <p class="lead">Aynı gizli bölme, üç farklı görünüm. Bir renge tıklayın, ürün o renge geçsin.</p>
+    <div class="variants">
+      <button type="button" class="variant" data-pick="mese"><span class="vimg"><img src="img/1.jpg" alt="" loading="lazy"></span><b>KULLEN</b><small>Komodin, meşe görünümlü</small><strong>₺4.999</strong></button>
+      <button type="button" class="variant" data-pick="gri"><span class="vimg"><img src="img/2.jpg" alt="" loading="lazy"></span><b>KULLEN</b><small>Komodin, gri</small><strong>₺4.999</strong></button>
+      <button type="button" class="variant" data-pick="siyah"><span class="vimg"><img src="img/7.jpg" alt="" loading="lazy"></span><b>KULLEN</b><small>Komodin, siyah</small><strong>₺4.999</strong></button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Diğer reklamlarımız</h2>
+    <p class="lead">Okul projesi kapsamında hazırladığımız kurgusal afiş, video ve radyo reklamları.</p>
+    <div class="ad-links">
+      <a href="#afisler"><b>Afiş Reklamlarımız</b><span>11 afiş</span></a>
+      <a href="#videolar"><b>Video Reklamlarımız</b><span>5 video</span></a>
+      <a href="#radyo"><b>Radyo Reklamlarımız</b><span>2 radyo reklamı</span></a>
+    </div>
+  </section>
+ </div>
+
+ <!-- AFİŞ REKLAMLARI -->
+ <div class="view" data-view="afisler" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Afiş Reklamlarımız</span></div>
+  <div class="page-head">
+    <h1>Afiş Reklamlarımız</h1>
+    <p>Okul projesi kapsamında hazırladığımız kurgusal afiş reklamları. Büyütmek için bir afişe tıklayın.</p>
+  </div>
+  <div class="posters" id="posters"></div>
+ </div>
+
+ <!-- VİDEO REKLAMLARI -->
+ <div class="view" data-view="videolar" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Video Reklamlarımız</span></div>
+  <div class="page-head">
+    <h1>Video Reklamlarımız</h1>
+    <p>Okul projesi kapsamında çektiğimiz kurgusal reklam filmleri. Oyuncular, KVKK kapsamında videolarının paylaşılmasına izin vermiştir.</p>
+  </div>
+  <div class="videos">
+    <figure class="vcard"><video src="reklam-video/v7.mp4#t=0.5" controls playsinline preload="metadata"></video><figcaption><b>KULLEN Gizli Bölmeli Komodin</b><span>Reklam filmi · 10 sn</span></figcaption></figure>
+    <figure class="vcard"><video src="reklam-video/v5.mp4#t=0.5" controls playsinline preload="metadata"></video><figcaption><b>Noel Baba IKEA'da</b><span>Reklam filmi · 10 sn</span></figcaption></figure>
+    <figure class="vcard"><video src="reklam-video/v6.mp4#t=0.5" controls playsinline preload="metadata"></video><figcaption><b>IKEA Kafe'de Büyük Arkadaşlar</b><span>Reklam filmi · 10 sn</span></figcaption></figure>
+    <figure class="vcard"><video src="reklam-video/v3.mp4#t=0.5" controls playsinline preload="metadata"></video><figcaption><b>Reklam Filmi 1</b><span>Reklam filmi · 10 sn</span></figcaption></figure>
+    <figure class="vcard"><video src="reklam-video/v4.mp4#t=0.5" controls playsinline preload="metadata"></video><figcaption><b>Reklam Filmi 2</b><span>Reklam filmi · 10 sn</span></figcaption></figure>
+  </div>
+ </div>
+
+ <!-- RADYO REKLAMLARI -->
+ <div class="view" data-view="radyo" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Radyo Reklamlarımız</span></div>
+  <div class="page-head">
+    <h1>Radyo Reklamlarımız</h1>
+    <p>Okul projesi kapsamında hazırladığımız kurgusal radyo spotları. Dinlemek için oynat tuşuna basın.</p>
+  </div>
+  <div class="radios">
+    <div class="rcard">
+      <div class="rhead"><span class="onair">Radyo spotu</span><b>Power Türk FM</b><span>Yaklaşık 30 sn</span></div>
+      <video src="reklam-video/radyo-powerfm.mp4#t=0.5" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="rcard">
+      <div class="rhead"><span class="onair">Radyo spotu</span><b>IKEA</b><span>Yaklaşık 30 sn</span></div>
+      <video src="reklam-video/radyo-ikea.mp4#t=0.5" controls playsinline preload="metadata"></video>
+    </div>
+  </div>
+ </div>
+</main>
+<a class="side-ad side-right" href="#urun" data-banner-go aria-label="Reklam: IKEA Kafe">
+  <span class="ad-tag">Reklam</span>
+  <img class="side-main" src="afis/banner-kafe.jpg" alt="IKEA Kafe banner reklamı: Minik Misafirlere Büyük Arkadaşlar">
+</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Yardım</h4><ul><li>Sipariş takibi</li><li>İade</li><li>SSS</li></ul></div>
+      <div><h4>Alışveriş</h4><ul><li>Yatak odası</li><li>Komodinler</li><li>Yenilikler</li></ul></div>
+      <div><h4>Proje</h4><ul><li>Okul ödevi</li><li>Kurgusal reklam</li></ul></div>
+      <div><h4>Bağlantı</h4><ul><li><a href="https://www.ikea.com/tr/tr/" target="_blank" rel="noopener">Gerçek IKEA sitesi</a></li></ul></div>
+    </div>
+    <p class="legal"><strong>Bu sayfa bir okul ödevi/projesidir.</strong> Sayfadaki ürün, fiyat ve reklam tamamen kurgudur. KULLEN Gizli Bölmeli Komodin adlı ürün IKEA'da satılmamaktadır ve bu sayfanın IKEA ile resmi bir bağlantısı yoktur.</p>
+    <div class="school">
+      <img src="img/gelisim-logo.png" alt="İstanbul Gelişim Üniversitesi logosu">
+      <span>Okul projesi · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sabit satın alma çubuğu -->
+<div class="sticky-buy" id="sticky-buy" aria-hidden="true">
+  <div class="wrap">
+    <img id="sb-img" src="img/1.jpg" alt="">
+    <div class="sb-text"><b>KULLEN</b><span id="sb-color">Meşe görünümlü</span></div>
+    <strong class="sb-price">₺4.999</strong>
+    <button type="button" class="cart" id="sb-cart" tabindex="-1">Sepete ekle</button>
+  </div>
+</div>
+
+<!-- Sepet paneli -->
+<div class="drawer-bg" id="drawer-bg" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Sepet" aria-hidden="true">
+  <div class="dr-head"><b>Sepetiniz</b><button type="button" id="dr-close" aria-label="Sepeti kapat">✕</button></div>
+  <div class="dr-added" id="dr-added">✓ Sepetinize eklendi</div>
+  <div class="dr-items" id="dr-items"></div>
+  <div class="dr-foot">
+    <div class="dr-total"><span>Toplam</span><strong id="dr-total">₺0</strong></div>
+    <button type="button" class="cart" id="dr-checkout">Ödemeye geç</button>
+    <p class="dr-note" id="dr-note">Okul projesidir: bu ürün kurgusaldır ve satışı yapılmamaktadır.</p>
+  </div>
+</aside>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="close" type="button" id="lb-close" aria-label="Kapat">✕</button>
+  <button class="arrow l" type="button" id="lb-prev" aria-label="Önceki">‹</button>
+  <img id="lb-img" alt="">
+  <button class="arrow r" type="button" id="lb-next" aria-label="Sonraki">›</button>
+</div>
+
+<script>
+/* Açılış pop-up'ı: her açılışta gösterilir */
+const intro = document.getElementById('intro');
+document.getElementById('enter').addEventListener('click', () => { intro.hidden = true; });
+document.getElementById('reopen').addEventListener('click', () => { intro.hidden = false; });
+
+const sets = {
+  mese:  {name:'Meşe görünümlü', imgs:[['9','Kart üst tablaya dokunduruluyor'],['6','Gizli bölme açık'],['1','Kulplu model']]},
+  gri:   {name:'Gri',            imgs:[['8','Kart üst tablaya dokunduruluyor'],['5','Gizli bölme açık'],['2','Kulplu model']]},
+  siyah: {name:'Siyah',          imgs:[['3','Kart üst tablaya dokunduruluyor'],['4','Gizli bölme açık'],['7','Kapalı hali']]}
+};
+const media = document.getElementById('media');
+let current = [];
+let colorKey = 'mese';
+const thumbOf = {mese:'1', gri:'2', siyah:'7'};
+
+function setColor(key){
+  const s = sets[key];
+  colorKey = key;
+  current = s.imgs;
+  const sbImg = document.getElementById('sb-img');
+  if (sbImg){ sbImg.src = 'img/' + thumbOf[key] + '.jpg'; document.getElementById('sb-color').textContent = s.name; }
+  media.innerHTML = '';
+  s.imgs.forEach(([src, alt], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile'; b.setAttribute('aria-label', alt + ', büyüt');
+    b.innerHTML = (i === 0 ? '<span class="tag">Yeni</span>' : '') + '<img src="img/' + src + '.jpg" alt="' + alt + '">';
+    b.addEventListener('click', () => { current = sets[colorKey].imgs; openLb(i); });
+    media.appendChild(b);
+  });
+  const v = document.createElement('button');
+  v.type = 'button'; v.className = 'tile'; v.setAttribute('aria-label', 'Reklam videosuna git');
+  v.innerHTML = '<img src="img/6.jpg" alt=""><span class="play"><span><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></span>';
+  v.style.cursor = 'pointer';
+  v.addEventListener('click', () => document.getElementById('video').scrollIntoView({behavior:'smooth'}));
+  media.appendChild(v);
+
+  document.getElementById('color-name').textContent = s.name;
+  document.getElementById('color-sub').textContent = s.name.toLowerCase();
+  document.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', b.dataset.color === key ? 'true' : 'false'));
+}
+document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => setColor(b.dataset.color)));
+
+/* Lightbox */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lb-img');
+let lbIdx = 0;
+function showLb(){ const [src, alt] = current[lbIdx]; lbImg.src = 'img/' + src + '.jpg'; lbImg.alt = alt; }
+function openLb(i){ lbIdx = i; showLb(); lb.hidden = false; }
+document.getElementById('lb-close').addEventListener('click', () => lb.hidden = true);
+document.getElementById('lb-prev').addEventListener('click', () => { lbIdx = (lbIdx - 1 + current.length) % current.length; showLb(); });
+document.getElementById('lb-next').addEventListener('click', () => { lbIdx = (lbIdx + 1) % current.length; showLb(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ lb.hidden = true; }
+  if (lb.hidden) return;
+  if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+  if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+});
+
+/* Adet, sepet, favori */
+let qty = 1; const q = document.getElementById('qty');
+document.getElementById('minus').addEventListener('click', () => { qty = Math.max(1, qty - 1); q.textContent = qty; });
+document.getElementById('plus').addEventListener('click', () => { qty = Math.min(20, qty + 1); q.textContent = qty; });
+const PRICE = 4999;
+const tl = n => '₺' + n.toLocaleString('tr-TR');
+const cartItems = {}; // renk -> adet
+const drawer = document.getElementById('drawer'), drawerBg = document.getElementById('drawer-bg');
+const cartBadge = document.getElementById('cart-badge');
+
+function bump(el){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function renderCart(){
+  const box = document.getElementById('dr-items');
+  const keys = Object.keys(cartItems).filter(k => cartItems[k] > 0);
+  let count = 0, total = 0;
+  box.innerHTML = keys.length ? '' : '<div class="dr-empty">Sepetiniz boş.</div>';
+  keys.forEach(k => {
+    const n = cartItems[k]; count += n; total += n * PRICE;
+    const row = document.createElement('div');
+    row.className = 'dr-item';
+    row.innerHTML = '<img src="img/' + thumbOf[k] + '.jpg" alt=""><div><b>KULLEN</b><small>Gizli bölmeli komodin, ' + sets[k].name.toLowerCase() + '</small><small>Adet: ' + n + '</small><button type="button" class="rm">Kaldır</button></div><strong>' + tl(n * PRICE) + '</strong>';
+    row.querySelector('.rm').addEventListener('click', () => { delete cartItems[k]; renderCart(); });
+    box.appendChild(row);
+  });
+  document.getElementById('dr-total').textContent = tl(total);
+  cartBadge.textContent = count; cartBadge.hidden = count === 0;
+  document.getElementById('dr-checkout').disabled = count === 0;
+}
+function openDrawer(added){
+  document.getElementById('dr-added').hidden = !added;
+  const note = document.getElementById('dr-note');
+  note.classList.remove('warn');
+  note.textContent = 'Okul projesidir: bu ürün kurgusaldır ve satışı yapılmamaktadır.';
+  drawerBg.hidden = false; drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+  document.getElementById('dr-close').focus();
+}
+function closeDrawer(){ drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); drawerBg.hidden = true; }
+function addToCart(n){
+  cartItems[colorKey] = (cartItems[colorKey] || 0) + n;
+  renderCart(); bump(cartBadge); openDrawer(true);
+}
+document.getElementById('cart').addEventListener('click', () => addToCart(qty));
+document.getElementById('sb-cart').addEventListener('click', () => addToCart(1));
+document.getElementById('cart-ic').addEventListener('click', () => openDrawer(false));
+document.getElementById('dr-close').addEventListener('click', closeDrawer);
+drawerBg.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+document.getElementById('dr-checkout').addEventListener('click', () => {
+  const note = document.getElementById('dr-note');
+  note.textContent = 'Bu bir okul projesidir. KULLEN Gizli Bölmeli Komodin kurgusal bir üründür, ödeme alınmamaktadır.';
+  note.classList.add('warn');
+});
+renderCart();
+
+const fav = document.getElementById('fav'), heart = document.getElementById('heart'), favBadge = document.getElementById('fav-badge');
+fav.addEventListener('click', () => {
+  const on = fav.getAttribute('aria-pressed') !== 'true';
+  fav.setAttribute('aria-pressed', on);
+  heart.setAttribute('fill', on ? '#111' : 'none');
+  favBadge.hidden = !on; if (on) bump(favBadge);
+});
+
+/* Renk kartları */
+document.querySelectorAll('.variant').forEach(b => b.addEventListener('click', () => {
+  setColor(b.dataset.pick);
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* Sabit satın alma çubuğu: ana sepet butonu ekrandan çıkınca görünür */
+const stickyBuy = document.getElementById('sticky-buy');
+const buyRow = document.querySelector('.buy-row');
+function updateSticky(){
+  const onProduct = !document.querySelector('.view[data-view="urun"]').hidden;
+  const show = onProduct && buyRow.getBoundingClientRect().bottom < 0;
+  stickyBuy.classList.toggle('show', show);
+  stickyBuy.setAttribute('aria-hidden', show ? 'false' : 'true');
+  document.getElementById('sb-cart').tabIndex = show ? 0 : -1;
+}
+window.addEventListener('scroll', updateSticky, {passive:true});
+window.addEventListener('resize', updateSticky);
+
+/* Arama önerileri */
+const searchItems = [
+  {t:'KULLEN Gizli Bölmeli Komodin', s:'Komodin · ₺4.999', img:'img/1.jpg', href:'#urun', k:'kullen komodin gizli bölme dolap çekmece kart kilit meşe gri siyah yatak'},
+  {t:'Afiş Reklamlarımız', s:'11 afiş', img:'afis/kullen-afis.jpg', href:'#afisler', k:'afiş reklam poster noel kafe aslan'},
+  {t:'Video Reklamlarımız', s:'5 reklam filmi', img:'afis/noel-baba.jpg', href:'#videolar', k:'video reklam film noel baba kafe'},
+  {t:'Radyo Reklamlarımız', s:'Power Türk FM, IKEA', img:'afis/haddini-bil.jpg', href:'#radyo', k:'radyo power fm spot ses'}
+];
+const sInput = document.getElementById('search'), sBox = document.getElementById('suggest');
+function showSuggest(){
+  const q = sInput.value.trim().toLocaleLowerCase('tr-TR');
+  const list = q ? searchItems.filter(i => (i.t + ' ' + i.k).toLocaleLowerCase('tr-TR').includes(q)) : searchItems;
+  sBox.innerHTML = list.length
+    ? list.map(i => '<a href="' + i.href + '"><img src="' + i.img + '" alt=""><span>' + i.t + '<small>' + i.s + '</small></span></a>').join('')
+    : '<div class="empty">"' + sInput.value.replace(/[<>&"]/g, '') + '" için sonuç bulunamadı.</div>';
+  sBox.hidden = false;
+}
+sInput.addEventListener('focus', showSuggest);
+sInput.addEventListener('input', showSuggest);
+sInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter'){ const a = sBox.querySelector('a'); if (a){ location.hash = a.getAttribute('href'); sBox.hidden = true; sInput.blur(); } }
+  if (e.key === 'Escape'){ sBox.hidden = true; sInput.blur(); }
+});
+sBox.addEventListener('click', e => { if (e.target.closest('a')){ sBox.hidden = true; sInput.value = ''; } });
+document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) sBox.hidden = true; });
+
+setColor('mese');
+
+/* Afiş reklamları */
+const posterList = [
+  ['kullen-afis','Yatağınızın En Yakın Düzeni'],
+  ['gizli-detay','Şıklığın Ardında Gizli Bir Detay'],
+  ['kullen-yatay','KULLEN Komodin Renkleri'],
+  ['instagram-gonderi','Instagram Gönderisi'],
+  ['sohbet-komodin','Kartlı Komodin Sohbeti'],
+  ['atma-yeniden-yasat','Atma, Yeniden Yaşat'],
+  ['yilbasi-divalar','Yılbaşında Divaların İhtiyaçları'],
+  ['noel-baba','Noel Baba IKEA\'dan Seçti'],
+  ['ikea-kafe','IKEA Kafe\'de Büyük Arkadaşlar'],
+  ['aranan-aslan','Aranan Aslan IKEA\'da Bulundu'],
+  ['haddini-bil','Haddini Bil']
+];
+const postersEl = document.getElementById('posters');
+posterList.forEach(([file, title], i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'poster'; b.setAttribute('aria-label', title + ', büyüt');
+  b.innerHTML = '<img src="afis/' + file + '.jpg" alt="' + title + '" loading="lazy"><span>' + title + '</span>';
+  b.addEventListener('click', () => {
+    current = posterList.map(([f, t]) => ['../afis/' + f, t]);
+    openLb(i);
+  });
+  postersEl.appendChild(b);
+});
+
+/* Yan banner'lar: tıklayınca ürün sayfasının en üstüne git */
+document.querySelectorAll('[data-banner-go]').forEach(a => a.addEventListener('click', () => {
+  if (location.hash === '#urun' || location.hash === '') window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* Sekmeler: #urun, #afisler, #videolar, #radyo */
+const views = ['urun', 'afisler', 'videolar', 'radyo'];
+function route(){
+  const h = location.hash.slice(1);
+  const v = views.includes(h) ? h : 'urun';
+  document.querySelectorAll('.view').forEach(el => el.hidden = el.dataset.view !== v);
+  document.querySelectorAll('[data-tab]').forEach(a => {
+    if (a.dataset.tab === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.view[hidden] video').forEach(vid => vid.pause());
+  updateSticky();
+  if (views.includes(h)) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
