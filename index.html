@@ -166,6 +166,21 @@ details ul{margin:0;padding-left:18px}
 .rcard video{display:block;width:100%;aspect-ratio:4/3;background:#000;object-fit:contain}
 @media (max-width:760px){.videos,.radios,.ad-links{grid-template-columns:minmax(0,1fr)}}
 
+/* Sosyal medya: telefon çerçeveli dikey videolar */
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,280px));gap:32px;justify-content:start;padding-bottom:56px}
+.phone{margin:0;display:flex;flex-direction:column;gap:12px}
+.screen{position:relative;background:#111;border-radius:28px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.screen video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#000}
+.reel-tag{position:absolute;top:22px;left:22px;z-index:1;background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;pointer-events:none}
+.phone figcaption{display:flex;flex-direction:column;padding:0 4px}
+.phone b{font-size:16px}
+.phone span{color:var(--muted);font-size:13px}
+@media (max-width:900px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.socials{grid-template-columns:minmax(0,1fr);max-width:300px;margin:0 auto}}
+.ad-links{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media (max-width:900px){.ad-links{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:520px){.ad-links{grid-template-columns:minmax(0,1fr)!important}}
+
 /* Yan banner reklamlar */
 .ad-layout{max-width:1920px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -370,7 +385,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     </div>
   </div>
   <nav class="wrap menu" aria-label="Kategoriler">
-    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş Reklamlarımız</a><a href="#videolar" data-tab="videolar">Video Reklamlarımız</a><a href="#radyo" data-tab="radyo">Radyo Reklamlarımız</a>
+    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş Reklamlarımız</a><a href="#videolar" data-tab="videolar">Video Reklamlarımız</a><a href="#radyo" data-tab="radyo">Radyo Reklamlarımız</a><a href="#sosyal" data-tab="sosyal">Sosyal Medya Reklamlarımız</a>
   </nav>
 </header>
 
@@ -498,6 +513,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <a href="#afisler"><b>Afiş Reklamlarımız</b><span>11 afiş</span></a>
       <a href="#videolar"><b>Video Reklamlarımız</b><span>5 video</span></a>
       <a href="#radyo"><b>Radyo Reklamlarımız</b><span>2 radyo reklamı</span></a>
+      <a href="#sosyal"><b>Sosyal Medya Reklamlarımız</b><span>3 dikey video</span></a>
     </div>
   </section>
  </div>
@@ -544,6 +560,20 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <div class="rhead"><span class="onair">Radyo spotu</span><b>IKEA</b><span>Yaklaşık 30 sn</span></div>
       <video src="reklam-video/radyo-ikea.mp4#t=0.5" controls playsinline preload="metadata"></video>
     </div>
+  </div>
+ </div>
+
+ <!-- SOSYAL MEDYA REKLAMLARI -->
+ <div class="view" data-view="sosyal" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Sosyal Medya Reklamlarımız</span></div>
+  <div class="page-head">
+    <h1>Sosyal Medya Reklamlarımız</h1>
+    <p>Okul projesi kapsamında hazırladığımız, Instagram ve TikTok gibi platformlar için dikey formatta kurgusal reklam videoları.</p>
+  </div>
+  <div class="socials">
+    <figure class="phone"><div class="screen"><span class="reel-tag">Reels</span><video src="reklam-video/sosyal1.mp4#t=0.5" controls playsinline preload="metadata"></video></div><figcaption><b>Yılbaşı Hediyesi</b><span>Dikey video · 10 sn</span></figcaption></figure>
+    <figure class="phone"><div class="screen"><span class="reel-tag">Reels</span><video src="reklam-video/sosyal2.mp4#t=0.5" controls playsinline preload="metadata"></video></div><figcaption><b>Noel Baba</b><span>Dikey video · 10 sn</span></figcaption></figure>
+    <figure class="phone"><div class="screen"><span class="reel-tag">Reels</span><video src="reklam-video/sosyal3.mp4#t=0.5" controls playsinline preload="metadata"></video></div><figcaption><b>Peluş Dostlar</b><span>Dikey video · 8 sn</span></figcaption></figure>
   </div>
  </div>
 </main>
@@ -743,7 +773,8 @@ const searchItems = [
   {t:'KULLEN Gizli Bölmeli Komodin', s:'Komodin · ₺4.999', img:'img/1.jpg', href:'#urun', k:'kullen komodin gizli bölme dolap çekmece kart kilit meşe gri siyah yatak'},
   {t:'Afiş Reklamlarımız', s:'11 afiş', img:'afis/kullen-afis.jpg', href:'#afisler', k:'afiş reklam poster noel kafe aslan'},
   {t:'Video Reklamlarımız', s:'5 reklam filmi', img:'afis/noel-baba.jpg', href:'#videolar', k:'video reklam film noel baba kafe'},
-  {t:'Radyo Reklamlarımız', s:'Power Türk FM, IKEA', img:'afis/haddini-bil.jpg', href:'#radyo', k:'radyo power fm spot ses'}
+  {t:'Radyo Reklamlarımız', s:'Power Türk FM, IKEA', img:'afis/haddini-bil.jpg', href:'#radyo', k:'radyo power fm spot ses'},
+  {t:'Sosyal Medya Reklamlarımız', s:'3 dikey video', img:'afis/instagram-gonderi.jpg', href:'#sosyal', k:'sosyal medya instagram tiktok reels dikey video hediye noel peluş'}
 ];
 const sInput = document.getElementById('search'), sBox = document.getElementById('suggest');
 function showSuggest(){
@@ -797,7 +828,7 @@ document.querySelectorAll('[data-banner-go]').forEach(a => a.addEventListener('c
 }));
 
 /* Sekmeler: #urun, #afisler, #videolar, #radyo */
-const views = ['urun', 'afisler', 'videolar', 'radyo'];
+const views = ['urun', 'afisler', 'videolar', 'radyo', 'sosyal'];
 function route(){
   const h = location.hash.slice(1);
   const v = views.includes(h) ? h : 'urun';
