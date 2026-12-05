@@ -71,7 +71,7 @@
         const m = o.material;
         if (m && m.name === 'Mese') { bodyMats.push(o); oakMap = oakMap || m.map; oakNormal = oakNormal || m.normalMap; }
         if (m && m.name === 'LED') { o.material = m.clone(); ledMat = o.material; ledMat.emissiveIntensity = 0; ledMat.color.setHex(0x333333); }
-        if (/_Kulp$/.test(o.name)) handles.push(o);
+        if (/_Kulp$/.test(o.name)) { o.userData.edgePos = o.position.clone(); o.userData.edgeScale = o.scale.clone(); handles.push(o); }
       }
       if (/^Cekmece_(Ust|Alt)$/.test(o.name)) drawers.push({ node: o, closedZ: o.position.z, open: false, t: 0 });
       if (o.name === 'Kapak_Mentese') lidPivot = o;
@@ -99,8 +99,9 @@
 
   // ---- Renkler ----
   const finishes = {
-    mese:  { name: 'Meşe görünümlü', map: true,  color: 0xffffff, rough: 0.55, handles: true },
-    gri:   { name: 'Gri',            map: false, color: 0x8A8B8D, rough: 0.5,  handles: true },
+    // handles: 'edge' = üst kenarda uzun kulp, 'center' = ön yüzün ortasında kısa çubuk kulp, false = kulpsuz
+    mese:  { name: 'Meşe görünümlü', map: true,  color: 0xffffff, rough: 0.55, handles: 'edge' },
+    gri:   { name: 'Gri',            map: false, color: 0x8A8B8D, rough: 0.5,  handles: 'center' },
     siyah: { name: 'Siyah',          map: false, color: 0x1C1C1C, rough: 0.6,  handles: false }
   };
   let currentFinish = 'mese';
@@ -113,7 +114,16 @@
     const m = model.userData.bodyMat;
     // renkler sRGB olarak verildi; three.js doğrusal renk beklediği için çeviriyoruz (yoksa açık görünür)
     m.map = f.map ? oakMap : null; m.normalMap = f.map ? oakNormal : null; m.color.setHex(f.color).convertSRGBToLinear(); m.roughness = f.rough; m.needsUpdate = true;
-    handles.forEach(h => (h.visible = f.handles));
+    handles.forEach(h => {
+      h.visible = !!f.handles;
+      h.position.copy(h.userData.edgePos);
+      h.scale.copy(h.userData.edgeScale);
+      if (f.handles === 'center') {          // gri: kulp çekmece önünün tam ortasında, daha kısa
+        h.position.x = 0;
+        h.position.y = 0;
+        h.scale.x = h.userData.edgeScale.x * 0.55;
+      }
+    });
   }
   host.querySelectorAll('[data-k3d-color]').forEach(b => b.addEventListener('click', () => applyFinish(b.dataset.k3dColor)));
   window.k3dSetColor = applyFinish;
