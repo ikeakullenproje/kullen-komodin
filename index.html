@@ -166,6 +166,60 @@ details ul{margin:0;padding-left:18px}
 .rcard video{display:block;width:100%;aspect-ratio:4/3;background:#000;object-fit:contain}
 @media (max-width:760px){.videos,.radios,.ad-links{grid-template-columns:minmax(0,1fr)}}
 
+/* 3D komodin */
+.k3d-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:700;text-decoration:none;border:1.5px solid var(--fg);border-radius:999px;padding:10px 18px}
+.k3d-link:hover{background:var(--soft)}
+.k3d{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:0;border:1px solid var(--line);background:linear-gradient(180deg,#F7F7F7,#ECECEC)}
+.k3d-canvas{position:relative;aspect-ratio:4/3;max-width:100%;min-height:320px}
+.k3d-canvas canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.k3d-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+.k3d.ready .k3d-loading{display:none}
+.k3d-hint{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;pointer-events:none}
+.k3d-panel{background:#fff;border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px}
+.k3d-panel small{display:block;color:var(--muted);font-size:12px}
+.k3d-panel strong{display:block;font-size:15px;margin-bottom:8px}
+.k3d-colors{display:flex;gap:8px}
+.k3d-colors button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;padding:3px;background:none;cursor:pointer}
+.k3d-colors i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.k3d-colors button[aria-pressed="true"]{border-color:var(--fg)}
+.k3d-btn{min-height:46px;border-radius:999px;border:1.5px solid var(--fg);background:#fff;font-weight:700;font-size:14px;cursor:pointer;padding:8px 16px}
+.k3d-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.k3d-btn.primary:hover{background:var(--blue-dark)}
+.k3d-btn.ghost{border-color:var(--line);color:var(--muted)}
+.k3d-btn:disabled{opacity:.6;cursor:default}
+.k3d-status{margin:auto 0 0;font-size:13px;color:var(--muted);min-height:2.6em}
+@media (max-width:860px){.k3d{grid-template-columns:minmax(0,1fr)}.k3d-panel{border-left:0;border-top:1px solid var(--line)}}
+
+/* Sunum görüntüleyici */
+.deck{padding-bottom:56px;max-width:1100px}
+.deck-stage{position:relative;background:#111;aspect-ratio:16/9;max-width:100%;display:grid;place-items:center;overflow:hidden}
+.deck-stage img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block}
+.deck-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.deck-nav:hover{background:#fff}
+.deck-nav.prev{left:12px}.deck-nav.next{right:12px}
+.deck-nav:disabled{opacity:.3;cursor:default}
+.deck-bar{display:flex;align-items:center;gap:16px;padding:14px 0}
+.deck-count{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.deck-count b{color:var(--fg);font-size:18px}
+#deck-range{flex:1;min-width:0;accent-color:var(--blue)}
+.deck-fs{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--fg);border-radius:999px;background:#fff;font-weight:700;cursor:pointer}
+.deck-thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-behavior:smooth}
+.deck-thumbs button{flex:none;width:120px;border:2px solid transparent;padding:0;background:var(--soft);cursor:pointer;position:relative}
+.deck-thumbs button img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.deck-thumbs button span{position:absolute;left:4px;bottom:4px;background:rgba(17,17,17,.75);color:#fff;font-size:10px;font-weight:700;padding:1px 5px}
+.deck-thumbs button[aria-current="true"]{border-color:var(--blue)}
+.deck:fullscreen{background:#111;padding:16px;max-width:none;display:flex;flex-direction:column}
+.deck:fullscreen .deck-stage{flex:1;aspect-ratio:auto}
+.deck:fullscreen .deck-bar{color:#fff}
+.deck:fullscreen .deck-count b{color:#fff}
+.deck:fullscreen .deck-thumbs{display:none}
+.deck-cta{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:22px 24px;background:var(--blue);color:#fff;text-decoration:none}
+.deck-cta b{font-size:20px}
+.deck-cta span{grid-column:1;opacity:.85}
+.deck-cta svg{grid-column:2;grid-row:1/span 2}
+.deck-cta:hover{background:var(--blue-dark)}
+@media (max-width:640px){.deck-fs span{display:none}.deck-nav{width:38px;height:38px;font-size:22px}}
+
 /* Sosyal medya: telefon çerçeveli dikey videolar */
 .socials{display:grid;grid-template-columns:repeat(3,minmax(0,280px));gap:32px;justify-content:start;padding-bottom:56px}
 .phone{margin:0;display:flex;flex-direction:column;gap:12px}
@@ -212,7 +266,14 @@ details ul{margin:0;padding-left:18px}
 @keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
 
 /* Arama önerileri */
-.search-wrap{flex:1;max-width:720px;position:relative}
+.search-wrap{flex:1;min-width:0;max-width:720px;position:relative}
+/* Telefonda: üst satır taşmasın, menü kaydırılabilir olduğu belli olsun */
+@media (max-width:640px){
+  .header .wrap{gap:12px}
+  .logo img{height:30px!important}
+  .menu{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px;gap:22px}
+  .k3d-canvas{aspect-ratio:1/1}
+}
 .search-wrap .search{max-width:none}
 .suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);padding:8px;z-index:30}
 .suggest a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;text-decoration:none}
@@ -385,7 +446,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     </div>
   </div>
   <nav class="wrap menu" aria-label="Kategoriler">
-    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş Reklamlarımız</a><a href="#videolar" data-tab="videolar">Video Reklamlarımız</a><a href="#radyo" data-tab="radyo">Radyo Reklamlarımız</a><a href="#sosyal" data-tab="sosyal">Sosyal Medya Reklamlarımız</a>
+    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş Reklamlarımız</a><a href="#videolar" data-tab="videolar">Video Reklamlarımız</a><a href="#radyo" data-tab="radyo">Radyo Reklamlarımız</a><a href="#sosyal" data-tab="sosyal">Sosyal Medya Reklamlarımız</a><a href="#sunum" data-tab="sunum">Sunumumuz</a>
   </nav>
 </header>
 
@@ -418,6 +479,10 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
         <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="7" rx="1" stroke="#111" stroke-width="1.6"/><rect x="4" y="12.5" width="16" height="7" rx="1" stroke="#111" stroke-width="1.6"/><path d="M10 7h4M10 16h4" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg><span>Fonksiyonel depolama<br><small>2 geniş çekmece</small></span></div>
         <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11" r="1.8" stroke="#111" stroke-width="1.6"/></svg><span>Yatak yanına uygun<br><small>Kompakt tasarım</small></span></div>
       </div>
+      <a class="k3d-link" href="#uc-boyut" onclick="event.preventDefault();document.getElementById('uc-boyut').scrollIntoView({behavior:'smooth'})">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        3D'de incele
+      </a>
       <hr>
 
       <div>
@@ -485,6 +550,35 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     </div>
   </section>
 
+  <section class="section" id="uc-boyut">
+    <h2>3D'de inceleyin</h2>
+    <p class="lead">Komodini parmağınızla ya da farenizle çevirin. Çekmecelere tıklayın, açılsınlar. Kartı okutun, gizli bölme açılsın.</p>
+    <div class="k3d" id="k3d">
+      <div class="k3d-canvas">
+        <div class="k3d-loading">3D model yükleniyor…</div>
+        <span class="k3d-hint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 3v4h-4M6 21v-4h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Sürükleyerek döndürün
+        </span>
+      </div>
+      <div class="k3d-panel">
+        <div>
+          <small>Renk</small>
+          <strong id="k3d-color">Meşe görünümlü</strong>
+          <div class="k3d-colors">
+            <button type="button" data-k3d-color="mese" aria-pressed="true" aria-label="Meşe görünümlü"><i style="background:linear-gradient(135deg,#D9A465,#B97B3E)"></i></button>
+            <button type="button" data-k3d-color="gri" aria-pressed="false" aria-label="Gri"><i style="background:#8C8D8F"></i></button>
+            <button type="button" data-k3d-color="siyah" aria-pressed="false" aria-label="Siyah"><i style="background:#222"></i></button>
+          </div>
+        </div>
+        <button type="button" class="k3d-btn primary" id="k3d-lid" data-state="closed">Kartı okut, gizli bölmeyi aç</button>
+        <button type="button" class="k3d-btn" id="k3d-drawers">Çekmeceleri aç / kapat</button>
+        <button type="button" class="k3d-btn ghost" id="k3d-reset">Görünümü sıfırla</button>
+        <p class="k3d-status" id="k3d-status" aria-live="polite">3D model hazırlanıyor…</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="video">
     <div class="video-row">
       <video src="video.mp4" controls playsinline preload="metadata" poster="img/6.jpg"></video>
@@ -515,6 +609,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <a href="#radyo"><b>Radyo Reklamlarımız</b><span>2 radyo reklamı</span></a>
       <a href="#sosyal"><b>Sosyal Medya Reklamlarımız</b><span>3 dikey video</span></a>
     </div>
+    <a class="deck-cta" href="#sunum"><b>Sunumumuzu izleyin</b><span>IKEA markası grup projemizin 144 slaytı</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
  </div>
 
@@ -560,6 +655,31 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <div class="rhead"><span class="onair">Radyo spotu</span><b>IKEA</b><span>Yaklaşık 30 sn</span></div>
       <video src="reklam-video/radyo-ikea.mp4#t=0.5" controls playsinline preload="metadata"></video>
     </div>
+  </div>
+ </div>
+
+ <!-- SUNUM -->
+ <div class="view" data-view="sunum" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Sunumumuz</span></div>
+  <div class="page-head">
+    <h1>Sunumumuz</h1>
+    <p>IKEA markası grup projemizin sunumu. Oklarla ya da klavyedeki ← → tuşlarıyla slaytlar arasında gezinin, alttaki çubukla istediğiniz slayta atlayın.</p>
+  </div>
+  <div class="deck" id="deck">
+    <div class="deck-stage">
+      <img id="deck-img" alt="Sunum slaytı">
+      <button type="button" class="deck-nav prev" id="deck-prev" aria-label="Önceki slayt">‹</button>
+      <button type="button" class="deck-nav next" id="deck-next" aria-label="Sonraki slayt">›</button>
+    </div>
+    <div class="deck-bar">
+      <span class="deck-count"><b id="deck-cur">1</b> / <span id="deck-total">0</span></span>
+      <input type="range" id="deck-range" min="1" max="1" value="1" aria-label="Slayt seç">
+      <button type="button" class="deck-fs" id="deck-fs" aria-label="Tam ekran">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Tam ekran</span>
+      </button>
+    </div>
+    <div class="deck-thumbs" id="deck-thumbs" aria-label="Tüm slaytlar"></div>
   </div>
  </div>
 
@@ -774,6 +894,7 @@ const searchItems = [
   {t:'Afiş Reklamlarımız', s:'11 afiş', img:'afis/kullen-afis.jpg', href:'#afisler', k:'afiş reklam poster noel kafe aslan'},
   {t:'Video Reklamlarımız', s:'5 reklam filmi', img:'afis/noel-baba.jpg', href:'#videolar', k:'video reklam film noel baba kafe'},
   {t:'Radyo Reklamlarımız', s:'Power Türk FM, IKEA', img:'afis/haddini-bil.jpg', href:'#radyo', k:'radyo power fm spot ses'},
+  {t:'Sunumumuz', s:'Grup projesi sunumu', img:'afis/kullen-yatay.jpg', href:'#sunum', k:'sunum slayt powerpoint proje grup'},
   {t:'Sosyal Medya Reklamlarımız', s:'3 dikey video', img:'afis/instagram-gonderi.jpg', href:'#sosyal', k:'sosyal medya instagram tiktok reels dikey video hediye noel peluş'}
 ];
 const sInput = document.getElementById('search'), sBox = document.getElementById('suggest');
@@ -828,7 +949,86 @@ document.querySelectorAll('[data-banner-go]').forEach(a => a.addEventListener('c
 }));
 
 /* Sekmeler: #urun, #afisler, #videolar, #radyo */
-const views = ['urun', 'afisler', 'videolar', 'radyo', 'sosyal'];
+/* 3D: kütüphaneleri sadece bölüme yaklaşınca yükle (sayfa hızlı açılsın) */
+(function(){
+  const sec = document.getElementById('uc-boyut');
+  let started = false;
+  function loadScript(src){ return new Promise((ok, fail) => { const s = document.createElement('script'); s.charset = 'utf-8'; s.src = src; s.onload = ok; s.onerror = fail; document.body.appendChild(s); }); }
+  function start(){
+    if (started) return; started = true;
+    loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js')
+      .then(() => Promise.all([
+        loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'),
+        loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js')
+      ]))
+      .then(() => loadScript('komodin3d.js'))
+      .catch(() => { const s = document.getElementById('k3d-status'); if (s) s.textContent = '3D görüntüleyici yüklenemedi. İnternet bağlantınızı kontrol edin.'; });
+  }
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver((es, io) => { if (es[0].isIntersecting){ start(); io.disconnect(); } }, {rootMargin:'600px'}).observe(sec);
+  }
+  setTimeout(start, 4000);
+})();
+/* ürün sayfasındaki renk seçimi 3D modele de yansısın */
+document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => { if (window.k3dSetColor) window.k3dSetColor(b.dataset.color); }));
+
+/* Sunum görüntüleyici: slaytlar sunumfoto/001.jpg ... şeklinde, küçük resimler sunumfotokucuk/001.jpg */
+const SLIDE_DIR = 'sunumfoto/', THUMB_DIR = 'sunumfotokucuk/';
+const SLIDE_COUNT = 144; // slayt sayısı
+const pad3 = n => String(n).padStart(3, '0');
+const deck = document.getElementById('deck'), deckImg = document.getElementById('deck-img');
+const deckRange = document.getElementById('deck-range'), deckThumbs = document.getElementById('deck-thumbs');
+let slide = 1, thumbsBuilt = false;
+document.getElementById('deck-total').textContent = SLIDE_COUNT;
+deckRange.max = SLIDE_COUNT;
+function buildThumbs(){
+  if (thumbsBuilt) return; thumbsBuilt = true;
+  for (let i = 1; i <= SLIDE_COUNT; i++){
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Slayt ' + i);
+    b.innerHTML = '<img src="' + THUMB_DIR + pad3(i) + '.jpg" alt="" loading="lazy"><span>' + i + '</span>';
+    b.addEventListener('click', () => goSlide(i));
+    deckThumbs.appendChild(b);
+  }
+}
+function goSlide(n){
+  if (!SLIDE_COUNT) return;
+  slide = Math.min(SLIDE_COUNT, Math.max(1, n));
+  deckImg.src = SLIDE_DIR + pad3(slide) + '.jpg';
+  deckImg.alt = 'Sunum slaytı ' + slide;
+  document.getElementById('deck-cur').textContent = slide;
+  deckRange.value = slide;
+  document.getElementById('deck-prev').disabled = slide === 1;
+  document.getElementById('deck-next').disabled = slide === SLIDE_COUNT;
+  [slide + 1, slide - 1].forEach(k => { if (k >= 1 && k <= SLIDE_COUNT) new Image().src = SLIDE_DIR + pad3(k) + '.jpg'; });
+  deckThumbs.querySelectorAll('button').forEach((b, i) => {
+    const on = i + 1 === slide;
+    b.setAttribute('aria-current', on ? 'true' : 'false');
+    if (on) b.scrollIntoView({block:'nearest', inline:'center'});
+  });
+}
+document.getElementById('deck-prev').addEventListener('click', () => goSlide(slide - 1));
+document.getElementById('deck-next').addEventListener('click', () => goSlide(slide + 1));
+deckRange.addEventListener('input', () => goSlide(+deckRange.value));
+document.getElementById('deck-fs').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (deck.requestFullscreen) deck.requestFullscreen().catch(() => {});
+});
+document.addEventListener('keydown', e => {
+  if (document.querySelector('.view[data-view="sunum"]').hidden || !lb.hidden) return;
+  if (e.target.closest('input:not([type=range]),textarea')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); goSlide(slide + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); goSlide(slide - 1); }
+});
+let touchX = null;
+deck.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+deck.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 50) goSlide(slide + (dx < 0 ? 1 : -1));
+});
+
+const views = ['urun', 'afisler', 'videolar', 'radyo', 'sosyal', 'sunum'];
 function route(){
   const h = location.hash.slice(1);
   const v = views.includes(h) ? h : 'urun';
@@ -838,6 +1038,7 @@ function route(){
   });
   document.querySelectorAll('.view[hidden] video').forEach(vid => vid.pause());
   updateSticky();
+  if (v === 'sunum'){ buildThumbs(); if (!deckImg.getAttribute('src')) goSlide(1); }
   if (views.includes(h)) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
