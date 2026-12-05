@@ -961,7 +961,7 @@ document.querySelectorAll('[data-banner-go]').forEach(a => a.addEventListener('c
         loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'),
         loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js')
       ]))
-      .then(() => loadScript('komodin3d.js'))
+      .then(() => loadScript('komodin3d.js?v=3'))   // kodu güncelleyince numarayı artır, tarayıcı eskisini kullanmasın
       .catch(() => { const s = document.getElementById('k3d-status'); if (s) s.textContent = '3D görüntüleyici yüklenemedi. İnternet bağlantınızı kontrol edin.'; });
   }
   if ('IntersectionObserver' in window){
