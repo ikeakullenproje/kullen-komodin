@@ -166,6 +166,13 @@ details ul{margin:0;padding-left:18px}
 .rcard video{display:block;width:100%;aspect-ratio:4/3;background:#000;object-fit:contain}
 @media (max-width:760px){.videos,.radios,.ad-links{grid-template-columns:minmax(0,1fr)}}
 
+/* Yatay üst banner */
+.top-banner{position:relative;display:block;margin:16px 0 4px;border:1px solid var(--line);overflow:hidden;transition:box-shadow .2s}
+.top-banner img{display:block;width:100%;height:auto}
+.top-banner:hover{box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.ad-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.view .videos + .posters{margin-top:8px}
+
 /* 3D komodin */
 .k3d-link{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:700;text-decoration:none;border:1.5px solid var(--fg);border-radius:999px;padding:10px 18px}
 .k3d-link:hover{background:var(--soft)}
@@ -446,7 +453,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     </div>
   </div>
   <nav class="wrap menu" aria-label="Kategoriler">
-    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş Reklamlarımız</a><a href="#videolar" data-tab="videolar">Video Reklamlarımız</a><a href="#radyo" data-tab="radyo">Radyo Reklamlarımız</a><a href="#sosyal" data-tab="sosyal">Sosyal Medya Reklamlarımız</a><a href="#sunum" data-tab="sunum">Sunumumuz</a>
+    <a href="#urun" data-tab="urun">KULLEN Komodin</a><a href="#afisler" data-tab="afisler">Afiş</a><a href="#videolar" data-tab="videolar">Video</a><a href="#radyo" data-tab="radyo">Radyo</a><a href="#sosyal" data-tab="sosyal">Sosyal Medya</a><a href="#gazete" data-tab="gazete">Gazete &amp; Dergi</a><a href="#outdoor" data-tab="outdoor">Outdoor</a><a href="#gerilla" data-tab="gerilla">Gerilla</a><a href="#sorumluluk" data-tab="sorumluluk">Sosyal Sorumluluk</a><a href="#sunum" data-tab="sunum">Sunumumuz</a>
   </nav>
 </header>
 
@@ -456,6 +463,11 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   <img class="side-main" src="afis/banner-kullen.jpg" alt="KULLEN Komodin banner reklamı: Yatağınızın En Yakın Düzeni, 4.999 TL">
 </a>
 <main id="top" class="wrap">
+ <!-- Yatay internet banner'ı (tüm sekmelerde üstte) -->
+ <a class="top-banner" href="#urun" data-banner-go aria-label="Reklam: IKEA ile Yeni Yılda Daha Konforlu Bir Ev">
+   <span class="ad-tag">Reklam</span>
+   <img src="banner/yatay.jpg" alt="IKEA ile Yeni Yılda Daha Konforlu Bir Ev! Yılbaşı kampanyası banner reklamı" width="1200" height="400">
+ </a>
  <div class="view" data-view="urun">
   <div class="crumbs"><a href="#top">Ürünler</a>›<a href="#top">Yatak odası mobilyaları</a>›<a href="#top">Komodinler</a>›<span>KULLEN Gizli Bölmeli Komodin</span></div>
 
@@ -608,8 +620,12 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <a href="#videolar"><b>Video Reklamlarımız</b><span>5 video</span></a>
       <a href="#radyo"><b>Radyo Reklamlarımız</b><span>2 radyo reklamı</span></a>
       <a href="#sosyal"><b>Sosyal Medya Reklamlarımız</b><span>3 dikey video</span></a>
+      <a href="#gazete"><b>Gazete &amp; Dergi Reklamlarımız</b><span>5 ilan</span></a>
+      <a href="#outdoor"><b>Outdoor Reklamlarımız</b><span>6 görsel, 4 video</span></a>
+      <a href="#gerilla"><b>Gerilla Reklamlarımız</b><span>5 görsel, 1 video</span></a>
+      <a href="#sorumluluk"><b>Sosyal Sorumluluk</b><span>Atma, Yeniden Yaşat · 11 görsel</span></a>
     </div>
-    <a class="deck-cta" href="#sunum"><b>Sunumumuzu izleyin</b><span>IKEA markası grup projemizin 144 slaytı</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="deck-cta" href="#sunum"><b>Sunumumuzu izleyin</b><span>IKEA markası grup projemizin 159 slaytı</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </section>
  </div>
 
@@ -696,10 +712,34 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     <figure class="phone"><div class="screen"><span class="reel-tag">Reels</span><video src="reklam-video/sosyal3.mp4#t=0.5" controls playsinline preload="metadata"></video></div><figcaption><b>Peluş Dostlar</b><span>Dikey video · 8 sn</span></figcaption></figure>
   </div>
  </div>
+
+ <!-- YENİ REKLAM SEKMELERİ: içerikleri aşağıdaki JS'teki "kampanyalar" listesinden doldurulur -->
+ <div class="view" data-view="gazete" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Gazete &amp; Dergi Reklamlarımız</span></div>
+  <div class="page-head"><h1>Gazete &amp; Dergi Reklamlarımız</h1><p>Türkiye, Hürriyet ve Milliyet gazetelerine, dergiye ve kataloğa hazırladığımız kurgusal basılı ilanlar. Büyütmek için bir ilana tıklayın.</p></div>
+  <div class="posters" data-kampanya="gazete"></div>
+ </div>
+ <div class="view" data-view="outdoor" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Outdoor Reklamlarımız</span></div>
+  <div class="page-head"><h1>Outdoor Reklamlarımız</h1><p>Sokakta, durakta, AVM'de ve kampüste uygulanan kurgusal açık hava ve gerilla çalışmalarımız.</p></div>
+  <div class="videos" data-kampanya-video="outdoor"></div>
+  <div class="posters" data-kampanya="outdoor"></div>
+ </div>
+ <div class="view" data-view="gerilla" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Gerilla Reklamlarımız</span></div>
+  <div class="page-head"><h1>Gerilla Reklamlarımız</h1><p>"Koliden Konfora" ve 3D sokak çizimi IKEA kolisi ile hazırladığımız kurgusal gerilla reklamları.</p></div>
+  <div class="videos" data-kampanya-video="gerilla"></div>
+  <div class="posters" data-kampanya="gerilla"></div>
+ </div>
+ <div class="view" data-view="sorumluluk" hidden>
+  <div class="crumbs"><a href="#urun">Ana sayfa</a>›<span>Sosyal Sorumluluk</span></div>
+  <div class="page-head"><h1>Sosyal Sorumluluk: Atma, Yeniden Yaşat</h1><p>Mobilyalarına ikinci bir hayat ver, daha sürdürülebilir bir dünya için birlikte adım atalım. Kampanyanın afiş, raket, billboard ve otobüs uygulamaları.</p></div>
+  <div class="posters" data-kampanya="sorumluluk"></div>
+ </div>
 </main>
-<a class="side-ad side-right" href="#urun" data-banner-go aria-label="Reklam: IKEA Kafe">
+<a class="side-ad side-right" href="#urun" data-banner-go aria-label="Reklam: IKEA ile Yeni Yılda Daha Konforlu Bir Ev">
   <span class="ad-tag">Reklam</span>
-  <img class="side-main" src="afis/banner-kafe.jpg" alt="IKEA Kafe banner reklamı: Minik Misafirlere Büyük Arkadaşlar">
+  <img class="side-main" src="banner/dikey.jpg" alt="IKEA ile Yeni Yılda Daha Konforlu Bir Ev! Yılbaşı kampanyası dikey banner">
 </a>
 </div>
 
@@ -894,6 +934,10 @@ const searchItems = [
   {t:'Afiş Reklamlarımız', s:'11 afiş', img:'afis/kullen-afis.jpg', href:'#afisler', k:'afiş reklam poster noel kafe aslan'},
   {t:'Video Reklamlarımız', s:'5 reklam filmi', img:'afis/noel-baba.jpg', href:'#videolar', k:'video reklam film noel baba kafe'},
   {t:'Radyo Reklamlarımız', s:'Power Türk FM, IKEA', img:'afis/haddini-bil.jpg', href:'#radyo', k:'radyo power fm spot ses'},
+  {t:'Gazete & Dergi Reklamlarımız', s:'5 basılı ilan', img:'yeni-reklam/gazete/afis2.jpg', href:'#gazete', k:'gazete dergi katalog ilan hürriyet milliyet türkiye basılı'},
+  {t:'Outdoor Reklamlarımız', s:'6 görsel, 4 video', img:'yeni-reklam/outdoor/afis2.jpg', href:'#outdoor', k:'outdoor açık hava durak avm qr kampüs'},
+  {t:'Gerilla Reklamlarımız', s:'5 görsel, 1 video', img:'yeni-reklam/gerilla/afis1.jpg', href:'#gerilla', k:'gerilla koli 3d sokak koltuk'},
+  {t:'Sosyal Sorumluluk', s:'Atma, Yeniden Yaşat', img:'yeni-reklam/sorumluluk/afis1.jpg', href:'#sorumluluk', k:'sosyal sorumluluk sürdürülebilir geri dönüşüm atma yeniden yaşat billboard otobüs'},
   {t:'Sunumumuz', s:'Grup projesi sunumu', img:'afis/kullen-yatay.jpg', href:'#sunum', k:'sunum slayt powerpoint proje grup'},
   {t:'Sosyal Medya Reklamlarımız', s:'3 dikey video', img:'afis/instagram-gonderi.jpg', href:'#sosyal', k:'sosyal medya instagram tiktok reels dikey video hediye noel peluş'}
 ];
@@ -974,7 +1018,8 @@ document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => 
 
 /* Sunum görüntüleyici: slaytlar sunumfoto/001.jpg ... şeklinde, küçük resimler sunumfotokucuk/001.jpg */
 const SLIDE_DIR = 'sunumfoto/', THUMB_DIR = 'sunumfotokucuk/';
-const SLIDE_COUNT = 144; // slayt sayısı
+const SLIDE_VER = '?v=2'; // sunum güncellenince artır: tarayıcı eski slaytları göstermesin
+const SLIDE_COUNT = 159; // slayt sayısı
 const pad3 = n => String(n).padStart(3, '0');
 const deck = document.getElementById('deck'), deckImg = document.getElementById('deck-img');
 const deckRange = document.getElementById('deck-range'), deckThumbs = document.getElementById('deck-thumbs');
@@ -986,7 +1031,7 @@ function buildThumbs(){
   for (let i = 1; i <= SLIDE_COUNT; i++){
     const b = document.createElement('button');
     b.type = 'button'; b.setAttribute('aria-label', 'Slayt ' + i);
-    b.innerHTML = '<img src="' + THUMB_DIR + pad3(i) + '.jpg" alt="" loading="lazy"><span>' + i + '</span>';
+    b.innerHTML = '<img src="' + THUMB_DIR + pad3(i) + '.jpg' + SLIDE_VER + '" alt="" loading="lazy"><span>' + i + '</span>';
     b.addEventListener('click', () => goSlide(i));
     deckThumbs.appendChild(b);
   }
@@ -994,13 +1039,13 @@ function buildThumbs(){
 function goSlide(n){
   if (!SLIDE_COUNT) return;
   slide = Math.min(SLIDE_COUNT, Math.max(1, n));
-  deckImg.src = SLIDE_DIR + pad3(slide) + '.jpg';
+  deckImg.src = SLIDE_DIR + pad3(slide) + '.jpg' + SLIDE_VER;
   deckImg.alt = 'Sunum slaytı ' + slide;
   document.getElementById('deck-cur').textContent = slide;
   deckRange.value = slide;
   document.getElementById('deck-prev').disabled = slide === 1;
   document.getElementById('deck-next').disabled = slide === SLIDE_COUNT;
-  [slide + 1, slide - 1].forEach(k => { if (k >= 1 && k <= SLIDE_COUNT) new Image().src = SLIDE_DIR + pad3(k) + '.jpg'; });
+  [slide + 1, slide - 1].forEach(k => { if (k >= 1 && k <= SLIDE_COUNT) new Image().src = SLIDE_DIR + pad3(k) + '.jpg' + SLIDE_VER; });
   deckThumbs.querySelectorAll('button').forEach((b, i) => {
     const on = i + 1 === slide;
     b.setAttribute('aria-current', on ? 'true' : 'false');
@@ -1028,7 +1073,46 @@ deck.addEventListener('touchend', e => {
   if (Math.abs(dx) > 50) goSlide(slide + (dx < 0 ? 1 : -1));
 });
 
-const views = ['urun', 'afisler', 'videolar', 'radyo', 'sosyal', 'sunum'];
+/* Yeni reklam sekmeleri: dosyalar yeni-reklam/<klasör>/ içinde */
+const kampanyalar = {
+  gazete: {
+    afis: [['afis1','Türkiye gazetesi: Daha iyi bir ev, daha mutlu bir sen'], ['afis2','Hürriyet: Mobilya israfına son'], ['afis4','Milliyet: Küçük detay, büyük fark'],
+           ['afis3','Dergi ilanı: Küçük alanda büyük özgürlük'], ['afis5','Katalog sayfası: Gizli bölmeli komodin']]
+  },
+  outdoor: {
+    video: [['video1','Sokakta dev IKEA kolisi'], ['video2','Durakta koli koltuk'], ['video3','IKEA önünde aslan'], ['video4','Panoda QR kodlu afiş']],
+    afis: [['afis1','AVM\'de koli koltuklar'], ['afis2','Durakta koli keyfi'], ['afis3','QR afiş: Elifçiğim, çekmecemi karıştırırken…'],
+           ['afis4','Kafede QR afiş'], ['afis5','Kampüste QR afiş'], ['afis6','Okul panosunda QR afiş']]
+  },
+  gerilla: {
+    video: [['video1','Durakta koli koltuk']],
+    afis: [['afis1','3D sokak çizimi: IKEA kolisi'], ['afis2','3D sokak çizimi: AVM'], ['afis3','Kolinin içine düşen yaya'],
+           ['afis4','AVM\'de koli koltuklar'], ['afis5','Koliden konfora: durak afişi']]
+  },
+  sorumluluk: {
+    afis: [['afis1','Atma, Yeniden Yaşat: ana görsel'], ['afis2','Durak raketi'], ['afis6','Direk bayrağı'], ['afis3','Kolon panosu'], ['afis4','Megalight'],
+           ['afis5','Bina cephesi billboard'], ['afis7','Billboard (gün batımı)'], ['afis11','Dev billboard'], ['afis8','Bina ekranı'],
+           ['afis9','Metrobüs giydirme'], ['afis10','Otobüs giydirme']]
+  }
+};
+Object.entries(kampanyalar).forEach(([k, c]) => {
+  const pEl = document.querySelector('[data-kampanya="' + k + '"]');
+  (c.afis || []).forEach(([f, t], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'poster'; b.setAttribute('aria-label', t + ', büyüt');
+    b.innerHTML = '<img src="yeni-reklam/' + k + '/' + f + '.jpg" alt="' + t + '" loading="lazy"><span>' + t + '</span>';
+    b.addEventListener('click', () => { current = c.afis.map(([ff, tt]) => ['../yeni-reklam/' + k + '/' + ff, tt]); openLb(i); });
+    pEl.appendChild(b);
+  });
+  const vEl = document.querySelector('[data-kampanya-video="' + k + '"]');
+  if (vEl) (c.video || []).forEach(([f, t]) => {
+    const fig = document.createElement('figure'); fig.className = 'vcard';
+    fig.innerHTML = '<video src="yeni-reklam/' + k + '/' + f + '.mp4#t=0.5" controls playsinline preload="metadata"></video><figcaption><b>' + t + '</b><span>Video · 10 sn</span></figcaption>';
+    vEl.appendChild(fig);
+  });
+});
+
+const views = ['urun', 'afisler', 'videolar', 'radyo', 'sosyal', 'gazete', 'outdoor', 'gerilla', 'sorumluluk', 'sunum'];
 function route(){
   const h = location.hash.slice(1);
   const v = views.includes(h) ? h : 'urun';
